@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Sederhana - Minggu 7 (Revisi)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .calculator {
+            background: #0f0f23;
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.6);
+            max-width: 380px;
+            width: 100%;
+        }
+        /* ===== DISPLAY AREA (2 BARIS) ===== */
+        .display-area {
+            background: #0a0a1a;
+            border-radius: 20px;
+            padding: 25px 20px;
+            margin-bottom: 20px;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: flex-end;
+            gap: 8px;
+        }
+        /* Baris 1: Ekspresi lengkap — kecil & transparan */
+        .expression {
+            font-size: 18px;
+            color: rgba(255,255,255,0.45);
+            font-weight: 400;
+            letter-spacing: 2px;
+            min-height: 24px;
+            word-break: break-all;
+            text-align: right;
+            width: 100%;
+        }
+        .expression.has-value {
+            color: rgba(255,255,255,0.6);
+        }
+        /* Baris 2: Angka utama — BESAR & putih */
+        .main-display {
+            font-size: 52px;
+            font-weight: 300;
+            color: #ffffff;
+            letter-spacing: 1px;
+            word-break: break-all;
+            text-align: right;
+            width: 100%;
+            line-height: 1.1;
+        }
+        /* ===== TOMBOL ===== */
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+        button {
+            aspect-ratio: 1;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+        button:active { transform: scale(0.92); }
+        /* Tombol fungsi: AC, ⌫, % */
+        .func {
+            background: #2c2c4a;
+            color: #a78bfa;
+            font-size: 20px;
+        }
+        .func:hover { background: #3d3d6b; }
+        .func.ac { color: #f87171; font-size: 18px; }
+        /* Tombol angka */
+        .num {
+            background: #1e1e3f;
+            color: #ffffff;
+        }
+        .num:hover { background: #2a2a5a; }
+        .num.zero {
+            grid-column: span 2;
+            aspect-ratio: auto;
+            border-radius: 50px;
+            justify-content: flex-start;
+            padding-left: 32px;
+        }
+        /* Tombol operator — aktif jadi putih */
+        .op {
+            background: #f59e0b;
+            color: #ffffff;
+            font-size: 28px;
+        }
+        .op:hover { background: #fbbf24; }
+        .op.active {
+            background: #ffffff;
+            color: #f59e0b;
+        }
+        /* Tombol sama dengan */
+        .eq {
+            background: #10b981;
+            color: #ffffff;
+            font-size: 32px;
+        }
+        .eq:hover { background: #34d399; }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <!-- DISPLAY 2 BARIS -->
+        <div class="display-area">
+            <div class="expression" id="expression"></div>
+            <div class="main-display" id="mainDisplay">0</div>
+        </div>
+        <!-- TOMBOL -->
+        <div class="buttons">
+            <button class="func ac" onclick="clearAll()">AC</button>
+            <button class="func" onclick="deleteLast()">⌫</button>
+            <button class="func" onclick="appendOperator('%')">%</button>
+            <button class="op" id="op-÷" onclick="appendOperator('/')">÷</button>
+            
+            <button class="num" onclick="appendNumber('7')">7</button>
+            <button class="num" onclick="appendNumber('8')">8</button>
+            <button class="num" onclick="appendNumber('9')">9</button>
+            <button class="op" id="op-×" onclick="appendOperator('*')">×</button>
+            
+            <button class="num" onclick="appendNumber('4')">4</button>
+            <button class="num" onclick="appendNumber('5')">5</button>
+            <button class="num" onclick="appendNumber('6')">6</button>
+            <button class="op" id="op−" onclick="appendOperator('-')">−</button>
+            
+            <button class="num" onclick="appendNumber('1')">1</button>
+            <button class="num" onclick="appendNumber('2')">2</button>
+            <button class="num" onclick="appendNumber('3')">3</button>
+            <button class="op" id="op+" onclick="appendOperator('+')">+</button>
+            
+            <button class="num zero" onclick="appendNumber('0')">0</button>
+            <button class="num" onclick="appendNumber('.')">.</button>
+            <button class="eq" onclick="calculate()">=</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
